@@ -14,12 +14,16 @@
 #include "NetworkOptionsDefinitions.h"
 #include "utility/LEDFeedback.h"
 
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_ZEPHYR)
+#include "utility/OptaBoardInfo.h"
+#endif
+
 /******************************************************************************
  * PUBLIC MEMBER FUNCTIONS
  ******************************************************************************/
 
 bool AgentsManagerClass::addAgent(ConfiguratorAgent &agent) {
-#ifdef ARDUINO_OPTA
+#ifdef ARDUINO_OPTA && defined(ARDUINO_ARCH_MBED)
   if(agent.getAgentType() == ConfiguratorAgent::AgentTypes::BLE && _getPid_() != OPTA_WIFI_PID) {
     return false;
   }

@@ -13,6 +13,10 @@
 #include "ConnectionHandlerDefinitions.h"
 #include "configuratorAgents/MessagesDefinitions.h"
 
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_ZEPHYR)
+#include "utility/OptaBoardInfo.h"
+#endif
+
 #ifdef BOARD_HAS_WIFI
 #include "WiFiConnectionHandler.h"
 #endif
@@ -57,15 +61,17 @@ bool NetworkConfiguratorClass::begin() {
   memset(&_networkSetting, 0x00, sizeof(models::NetworkSetting));
   _ledFeedback->begin();
 #ifdef BOARD_HAS_WIFI
-#ifdef ARDUINO_OPTA
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   if(_getPid_() == OPTA_WIFI_PID) {
 #endif
+#ifdef WIFI_FIRMWARE_LATEST_VERSION
   String fv = WiFi.firmwareVersion();
   if (fv < WIFI_FIRMWARE_LATEST_VERSION) {
     DEBUG_ERROR(F("The current WiFi firmware version is not the latest and it may cause compatibility issues. Please upgrade the WiFi firmware"));
   }
+#endif
 
-#ifdef ARDUINO_OPTA
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   }
 #endif
   _agentsManager->addRequestHandler(RequestType::SCAN, scanReqHandler);
@@ -301,7 +307,7 @@ bool NetworkConfiguratorClass::insertWiFiAP(WiFiOption &wifiOptObj, char *ssid, 
 bool NetworkConfiguratorClass::scanWiFiNetworks(WiFiOption &wifiOptObj) {
   wifiOptObj.numDiscoveredWiFiNetworks = 0;
 
-#if defined(ARDUINO_OPTA)
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   if(_getPid_() != OPTA_WIFI_PID) {
     return true; // Skip scanning if it's not the Opta with WiFi
   }
@@ -362,7 +368,7 @@ bool NetworkConfiguratorClass::handleConnectRequest() {
     return false;
   }
 
-#ifdef ARDUINO_OPTA
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   if(_networkSetting.type == NetworkAdapter::WIFI && _getPid_() != OPTA_WIFI_PID) {
     DEBUG_WARNING("NetworkConfiguratorClass::%s WiFi configuration is not supported on this board", __FUNCTION__);
     sendStatus(StatusMessage::INVALID_PARAMS);
@@ -490,11 +496,11 @@ String NetworkConfiguratorClass::decodeConnectionErrorMessage(NetworkConnectionS
 void NetworkConfiguratorClass::handleGetWiFiFWVersion() {
   String fwVersion = "";
   #ifdef BOARD_HAS_WIFI
-  #ifdef ARDUINO_OPTA
+  #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   if(_getPid_() == OPTA_WIFI_PID) {
   #endif
   fwVersion = WiFi.firmwareVersion();
-  #ifdef ARDUINO_OPTA
+  #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   }
   #endif
   #endif
