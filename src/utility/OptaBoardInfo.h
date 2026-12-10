@@ -23,6 +23,10 @@ inline bool _has_wifi_() {
 #endif
 
 #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
+#include "opta_info.h"
+
+OptaBoardInfo* boardInfo();
+
 inline bool _has_wifi_() {
 	OptaBoardInfo* info = reinterpret_cast<OptaBoardInfo*>(boardInfo());
 
