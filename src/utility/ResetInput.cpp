@@ -71,7 +71,7 @@ void ResetInput::begin() {
   }
 #ifdef ARDUINO_OPTA
   pinMode(_pin, INPUT);
-  if(_getPid_() != OPTA_WIFI_PID){
+  if(_has_wifi_() == false){
     _ledFeedbackPin = GREEN_LED;
   }
 #elif !defined(ARDUINO_NANO_RP2040_CONNECT)
