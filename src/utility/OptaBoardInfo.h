@@ -23,6 +23,7 @@ inline bool _has_wifi_() {
 #endif
 
 #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
+#include <Arduino.h>
 #include "opta_info.h"
 
 OptaBoardInfo* boardInfo();
