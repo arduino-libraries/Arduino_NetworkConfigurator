@@ -158,7 +158,7 @@ void LEDFeedbackClass::begin() {
   pinMode(RED_LED, OUTPUT);
   digitalWrite(RED_LED, LED_OFF);
   #if defined(ARDUINO_OPTA)
-    if(_getPid_() == OPTA_WIFI_PID){
+    if(_has_wifi_()){
       pinMode(BLUE_LED, OUTPUT);
       digitalWrite(BLUE_LED, LED_OFF);
     }
@@ -199,7 +199,7 @@ void LEDFeedbackClass::setMode(LEDFeedbackMode mode) {
       #ifdef BOARD_HAS_RGB
         turnOFF();
         #ifdef ARDUINO_OPTA
-          if(_getPid_() != OPTA_WIFI_PID){
+          if(_has_wifi_() == false){
             _ledPin = GREEN_LED;
           } else {
             _ledPin = BLUE_LED;
@@ -382,7 +382,7 @@ void LEDFeedbackClass::configurePeerConnectedMode() {
     turnOFF();
     _ledPin = BLUE_LED;
     #if defined(ARDUINO_OPTA)
-    if(_getPid_() != OPTA_WIFI_PID){
+    if(_has_wifi_() == false){
       _ledPin = GREEN_LED;
     }
     #endif

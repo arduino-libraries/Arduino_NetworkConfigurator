@@ -61,8 +61,8 @@ bool NetworkConfiguratorClass::begin() {
   memset(&_networkSetting, 0x00, sizeof(models::NetworkSetting));
   _ledFeedback->begin();
 #ifdef BOARD_HAS_WIFI
-#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
-  if(_getPid_() == OPTA_WIFI_PID) {
+#if defined(ARDUINO_OPTA)
+  if(_has_wifi_()) {
 #endif
 #ifdef WIFI_FIRMWARE_LATEST_VERSION
   String fv = WiFi.firmwareVersion();
@@ -71,7 +71,7 @@ bool NetworkConfiguratorClass::begin() {
   }
 #endif
 
-#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
+#if defined(ARDUINO_OPTA)
   }
 #endif
   _agentsManager->addRequestHandler(RequestType::SCAN, scanReqHandler);
@@ -307,8 +307,8 @@ bool NetworkConfiguratorClass::insertWiFiAP(WiFiOption &wifiOptObj, char *ssid, 
 bool NetworkConfiguratorClass::scanWiFiNetworks(WiFiOption &wifiOptObj) {
   wifiOptObj.numDiscoveredWiFiNetworks = 0;
 
-#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
-  if(_getPid_() != OPTA_WIFI_PID) {
+#if defined(ARDUINO_OPTA)
+  if(_has_wifi_() == false) {
     return true; // Skip scanning if it's not the Opta with WiFi
   }
 #endif
@@ -368,8 +368,8 @@ bool NetworkConfiguratorClass::handleConnectRequest() {
     return false;
   }
 
-#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
-  if(_networkSetting.type == NetworkAdapter::WIFI && _getPid_() != OPTA_WIFI_PID) {
+#if defined(ARDUINO_OPTA)
+  if(_networkSetting.type == NetworkAdapter::WIFI && _has_wifi_() == false) {
     DEBUG_WARNING("NetworkConfiguratorClass::%s WiFi configuration is not supported on this board", __FUNCTION__);
     sendStatus(StatusMessage::INVALID_PARAMS);
     return false;
@@ -496,11 +496,11 @@ String NetworkConfiguratorClass::decodeConnectionErrorMessage(NetworkConnectionS
 void NetworkConfiguratorClass::handleGetWiFiFWVersion() {
   String fwVersion = "";
   #ifdef BOARD_HAS_WIFI
-  #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
-  if(_getPid_() == OPTA_WIFI_PID) {
+  #if defined(ARDUINO_OPTA)
+  if(_has_wifi_()) {
   #endif
   fwVersion = WiFi.firmwareVersion();
-  #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
+  #if defined(ARDUINO_OPTA)
   }
   #endif
   #endif

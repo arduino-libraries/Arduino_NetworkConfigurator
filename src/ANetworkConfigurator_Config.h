@@ -9,6 +9,10 @@
 
 #define ANetworkConfigurator_LIB_VERSION "0.5.1"
 
+#if defined(ARDUINO_OPTA)
+#include <utility/OptaBoardInfo.h>
+#endif
+
 #if defined(ARDUINO_SAMD_MKRWIFI1010)
   #define NETWORK_CONFIGURATOR_COMPATIBLE 1
   #define PIN_RECONFIGURE 7
@@ -72,7 +76,6 @@
 #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
   #define NETWORK_CONFIGURATOR_COMPATIBLE 1
   #define ZERO_TOUCH_ENABLED 1
-  #define OPTA_WIFI_PID  _BOARD_PRODUCTID
   #define PIN_RECONFIGURE BTN_USER
   #define LED_RECONFIGURE LED_USER
   #define BOARD_HAS_RGB
@@ -138,7 +141,6 @@
 #if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_ZEPHYR)
   #define NETWORK_CONFIGURATOR_COMPATIBLE 1
   #define ZERO_TOUCH_ENABLED 1
-  #define OPTA_WIFI_PID  CONFIG_USB_DEVICE_PID
   #define PIN_RECONFIGURE BTN_USER
   #define LED_RECONFIGURE LED_USER
   #define BOARD_HAS_RGB

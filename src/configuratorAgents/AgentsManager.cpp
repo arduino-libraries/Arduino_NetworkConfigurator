@@ -23,8 +23,8 @@
  ******************************************************************************/
 
 bool AgentsManagerClass::addAgent(ConfiguratorAgent &agent) {
-#ifdef ARDUINO_OPTA && defined(ARDUINO_ARCH_MBED)
-  if(agent.getAgentType() == ConfiguratorAgent::AgentTypes::BLE && _getPid_() != OPTA_WIFI_PID) {
+#if defined(ARDUINO_OPTA)
+  if(agent.getAgentType() == ConfiguratorAgent::AgentTypes::BLE && _has_wifi_() == false) {
     return false;
   }
 #endif

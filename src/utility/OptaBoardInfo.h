@@ -7,14 +7,34 @@
 */
 #pragma once
 
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_ZEPHYR)
+
 #include <board.h>
 
-inline uint16_t _getPid_() {
+inline bool _has_wifi_() {
 	const struct opta_board_info *const info = opta_get_board_info();
 
 	if (info != nullptr) {
-		return info->pid;
+		return info->_board_functionalities_bits.wifi == 1;
 	}
-
-	return 0;
+	return false;
 }
+
+#endif
+
+#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
+#include <Arduino.h>
+#include "opta_info.h"
+
+OptaBoardInfo* boardInfo();
+
+inline bool _has_wifi_() {
+	OptaBoardInfo* info = reinterpret_cast<OptaBoardInfo*>(boardInfo());
+
+	if (info != nullptr) {
+		return info->_board_functionalities.wifi == 1;
+	}
+	return false;
+}
+
+#endif
